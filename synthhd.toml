@@ -1,0 +1,19 @@
+# The Windfreak SynthHD PRO v2 on insthub, as a background service that every program finds as "synthhd".
+#
+#   .venv/bin/insthub service install synthhd.toml    # start it now and at every login
+#   .venv/bin/insthub service logs synthhd -f          # its output
+#   .venv/bin/insthub service remove synthhd           # undo
+#
+# Use this project's insthub (.venv/bin/insthub): the service runs the Python that installed it,
+# and this .venv has pyserial.  While the server runs it holds the serial port: use the synth
+# through the bus (insthub call synthhd ..., insthub.device("synthhd")), not with synthhd.py.
+# Restart the server after editing this file: insthub service restart synthhd
+
+[server]
+name = "synthhd"
+
+[devices.synthhd]
+driver = "bus_server:Synth"
+path = "~/Code/windfreak_sythHDprov2"
+port = "/dev/synthhd"     # made by 99-windfreak-synthhd.rules; leave it out to find the synth by USB ID
+lazy = true

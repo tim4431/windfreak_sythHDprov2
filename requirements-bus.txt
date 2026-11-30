@@ -1,0 +1,6 @@
+# For bus_server.py: the driver requirements plus insthub from the sibling folder.
+#   uv venv .venv && uv pip install -p .venv/bin/python -r requirements-bus.txt
+# Without ../insthub, name its repository in place of the last line:
+#   insthub @ git+https://github.com/tim4431/insthub
+-r requirements.txt
+-e ../insthub

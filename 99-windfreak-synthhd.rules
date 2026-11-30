@@ -1,0 +1,13 @@
+# Windfreak Technologies SynthHD / SynthHD PRO (v2) - USB CDC-ACM serial port
+# USB ID 0483:a3e5 (STMicroelectronics VID, product "SynthHD")
+#
+#  - lets members of 'plugdev' (and the logged-in desktop user) open the port
+#  - creates a stable /dev/synthhd symlink (a per-unit path also exists under /dev/serial/by-id/)
+#  - stops ModemManager from probing the port with AT commands, which the
+#    synth would try to parse as its own single-letter commands
+#
+# Install:
+#   sudo cp 99-windfreak-synthhd.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger --action=add --subsystem-match=tty
+
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="a3e5", GROUP="plugdev", MODE="0660", TAG+="uaccess", SYMLINK+="synthhd", ENV{ID_MM_DEVICE_IGNORE}="1"
